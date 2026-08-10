@@ -16,3 +16,5 @@ A React-based career preparation dashboard that helps students manage internship
 - Resume Manager
 - Goals
 - Analytics
+## Live Demo
+- nxt-intern-f8lof957f-tashu1.vercel.app
