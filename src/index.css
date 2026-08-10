@@ -1,0 +1,113 @@
+/* ===========================
+   GOOGLE FONT
+=========================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+/* ===========================
+   COLOR SYSTEM
+=========================== */
+
+:root {
+
+  --bg: #FFF8F4;
+  --surface: #FFFFFF;
+
+  --primary: #F97360;
+  --primary-light: #FFB38A;
+
+  --text: #2D2D2D;
+  --text-light: #6B7280;
+
+  --border: #F3E8E2;
+
+  --success: #22C55E;
+  --danger: #EF4444;
+
+  --shadow:
+    0 10px 30px rgba(0,0,0,.06);
+
+  --radius:18px;
+
+  --transition:.25s ease;
+}
+
+/* REAL DARK MODE */
+
+.dark {
+
+  --bg:#141414;
+
+  --surface:#1F1F1F;
+
+  --primary:#FF8A6C;
+
+  --primary-light:#FFB38A;
+
+  --text:#F8F8F8;
+
+  --text-light:#C7C7C7;
+
+  --border:#313131;
+
+  --shadow:
+  0 12px 30px rgba(0,0,0,.35);
+}
+
+/* =========================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+body{
+
+font-family:"Poppins",sans-serif;
+
+background:var(--bg);
+
+color:var(--text);
+
+transition:.3s;
+
+}
+
+button{
+
+font-family:inherit;
+
+cursor:pointer;
+
+transition:var(--transition);
+
+}
+
+input,
+select,
+textarea{
+
+font-family:inherit;
+
+}
+
+a{
+
+text-decoration:none;
+
+color:inherit;
+
+}
+
+#root{
+
+min-height:100vh;
+
+}

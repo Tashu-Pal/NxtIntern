@@ -1,0 +1,51 @@
+.activity-card{
+    background:white;
+
+    border-radius:16px;
+    padding:18px 22px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition: all .3s ease;
+}
+
+.activity-card:hover{
+    transform:translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0,0,0.12);
+}
+
+.activity-card h3{
+    color:#111827;
+    margin-bottom:6px;
+}
+
+.activity-card p{
+    color:#6b7280;
+}
+
+.status{
+    padding:10px 18px;
+    border-radius:999px;
+
+    font-weight:600;
+    font-size:14px;
+}
+
+.applied{
+    background:#DBEAFE;
+    color:#2563EB;
+}
+
+.interview{
+    background:#DCFCE7;
+    color:#16A34A;
+}
+
+.rejected{
+    background:#FEE2E2;
+    color:#DC2626;
+}

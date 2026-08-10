@@ -1,0 +1,64 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+button{
+  transition:all .25s ease;
+}
+button:hover{
+  transform:translateY(-2px);
+}
+
+
+
+.main-content {
+  flex: 1;
+  padding: 35px;
+  background: var(--bg);
+  color: var(--text);
+  transition: var(--transition);
+}
+
+:root{
+
+--bg:#FFF8F5;
+
+--surface:#FFFFFF;
+
+--primary:#F97360;
+
+--primary-light:#FDBA9D;
+
+--text:#2B2D42
+;
+
+--text-light:#4B5563;
+
+--border:#F0E5DD;
+
+}
+.dark{
+
+--bg:#18181B;
+
+--surface:#27272A;
+
+--primary:#F4A261;
+
+--primary-light:#E76F51;
+
+--text:#FAFAFA;
+
+--text-light:#A1A1AA;
+
+--border:#3F3F46;
+
+}
