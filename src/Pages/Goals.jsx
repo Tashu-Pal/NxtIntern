@@ -35,6 +35,7 @@ function Goals() {
   const [formData, setFormData] = useState({
     title: "",
     description: "",
+    priority: "Medium",
   });
 
   useEffect(() => {
@@ -60,6 +61,7 @@ function Goals() {
       title: formData.title,
       description: formData.description,
       progress: 0,
+      priority: formData.priority,
     };
 
     setGoals([newGoal, ...goals]);
@@ -84,9 +86,8 @@ function Goals() {
           : goal
       )
     );
-    toast.info("Goal updated!");
+   // toast.info("Goal updated!");
   };
-
   const deleteGoal = (id) => {
     setGoals(goals.filter((goal) => goal.id !== id));
     toast.error("Goal deleted!");
@@ -106,44 +107,79 @@ function Goals() {
 
   return (
     <div className="goals-page">
-      <div className="goals-header">
-        <div>
-          <h1>Goals</h1>
-          <p>Set goals and keep yourself accountable.</p>
-        </div>
+      <div className="goals-banner">
 
-        <button
-          className="goal-add-btn"
-          onClick={() => setShowModal(true)}
-        >
-          + Add Goal
-        </button>
-      </div>
+  <div>
+    <h1>🎯 Goals Tracker</h1>
+
+    <p>
+      Build habits, stay consistent and achieve your career goals.
+    </p>
+  </div>
+
+  <button
+    className="goal-add-btn"
+    onClick={() => setShowModal(true)}
+  >
+    + Add Goal
+  </button>
+
+</div>
+        
 
       <div className="goal-summary">
-        <div className="goal-summary-card">
-          <span>Total Goals</span>
-          <strong>{goals.length}</strong>
-        </div>
 
-        <div className="goal-summary-card">
-          <span>Completed</span>
-          <strong>{completedGoals}</strong>
-        </div>
+  <div className="goal-summary-card">
+    <h3>Total Goals</h3>
+    <span>{goals.length}</span>
+  </div>
 
-        <div className="goal-summary-card">
-          <span>Overall Progress</span>
-          <strong>{overallProgress}%</strong>
-        </div>
-      </div>
+  <div className="goal-summary-card">
+    <h3>Completed</h3>
+    <span>{completedGoals}</span>
+  </div>
+
+  <div className="goal-summary-card">
+    <h3>In Progress</h3>
+    <span>
+      {goals.filter(
+        goal => goal.progress > 0 && goal.progress < 100
+      ).length}
+    </span>
+  </div>
+
+  <div className="goal-summary-card">
+    <h3>Overall Progress</h3>
+    <span>{overallProgress}%</span>
+  </div>
+
+
+</div>
 
       <div className="goals-list">
         {goals.map((goal) => (
           <div className="goal-card" key={goal.id}>
             <div className="goal-card-top">
               <div>
-                <h2>{goal.title}</h2>
-                <p>{goal.description}</p>
+               <h2>{goal.title}</h2>
+
+<div className="goal-top-row">
+
+  <span className={`priority ${(goal.priority || "Medium").toLowerCase()}`}>
+    {goal.priority || "Medium"}
+  </span>
+
+  <span className="goal-badge">
+    {goal.progress === 100
+      ? "Completed ✅"
+      : goal.progress >= 50
+      ? "In Progress 🚀"
+      : "Getting Started 🌱"}
+  </span>
+
+</div>
+
+<p>{goal.description}</p>
               </div>
 
               <button
@@ -182,6 +218,10 @@ function Goals() {
               <span>50%</span>
               <span>100%</span>
             </div>
+
+            {goal.progress === 100 && (
+              <div className="goal-completed">🏆 Goal Completed</div>
+            )}
           </div>
         ))}
       </div>
@@ -197,6 +237,7 @@ function Goals() {
           >
             <div className="goal-modal-header">
               <h2>Add New Goal</h2>
+              
 
               <button
                 className="goal-close-btn"
@@ -227,6 +268,17 @@ function Goals() {
                 onChange={handleChange}
                 rows="4"
               />
+              <label>Priority</label>
+
+<select
+  name="priority"
+  value={formData.priority}
+  onChange={handleChange}
+>
+  <option value="High">🔴 High</option>
+  <option value="Medium">🟡 Medium</option>
+  <option value="Low">🟢 Low</option>
+</select>
 
               <div className="goal-modal-actions">
                 <button

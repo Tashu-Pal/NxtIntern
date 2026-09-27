@@ -5,33 +5,23 @@ import {
   FaChartLine,
 } from "react-icons/fa";
 
-
-
 import "./Dashboard.css";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import StatCard from "../Components/Cards/StatCard";
 import RecentActivityCard from "../Components/Cards/RecentActivityCard";
 import GoalItem from "../Components/Goals/GoalItem";
 import ProgressCard from "../Components/Progress/ProgressCard";
 
 function Dashboard() {
-  const [applications, setApplications] = useState([]);
-const [problems, setProblems] = useState([]);
-const [goalsData, setGoalsData] = useState([]);
-
-useEffect(() => {
-  setApplications(
-    JSON.parse(localStorage.getItem("nxtintern-applications")) || []
+  const [applications] = useState(
+    () => JSON.parse(localStorage.getItem("nxtintern-applications")) || []
   );
-
-  setProblems(
-    JSON.parse(localStorage.getItem("nxtintern-dsa")) || []
+  const [problems] = useState(
+    () => JSON.parse(localStorage.getItem("nxtintern-dsa")) || []
   );
-
-  setGoalsData(
-    JSON.parse(localStorage.getItem("nxtintern-goals")) || []
+  const [goalsData] = useState(
+    () => JSON.parse(localStorage.getItem("nxtintern-goals")) || []
   );
-}, []);
 
 const solvedProblems = problems.filter(
   (problem) => problem.solved
@@ -116,6 +106,7 @@ return (
             )
       }
     />
+    <ProgressCard />
 
     <div className="dashboard-bottom">
       <div className="activity-section">
