@@ -94,7 +94,10 @@
   background: #ef4444;
   color: white;
 }
+.reset-btn:hover {
+  background:#dc2626;
 
+}
 .about-box p {
   color: #475569;
   line-height: 1.6;
@@ -149,4 +152,15 @@
     border-radius:10px;
     cursor:pointer;
     font-weight:600;
+    margin-top: 25px;
+    display:inline-block;
+}
+.settings-card{
+transition:.3s;
+margin-bottom: 30px;
+}
+
+.settings-card:hover{
+transform:translateY(-5px);
+box-shadow:0 18px 40px rgba(0,0,0,.08);
 }

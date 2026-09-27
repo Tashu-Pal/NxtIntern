@@ -301,3 +301,248 @@
     min-width: 750px;
   }
 }
+
+  .application-stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin:30px 0;
+display:block;
+}
+.applications-banner{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:35px 40px;
+margin-bottom:30px;
+
+background:linear-gradient(135deg,#F97360 0%,#FF8E7A 100%);
+min-height:170px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.applications-banner h1{
+font-size:34px;
+margin-bottom:8px;
+font-weight:700;
+}
+
+.applications-banner p{
+opacity:.9;
+font-size:16px;
+}
+
+.banner-add-btn{
+background:white;
+color:#F97360;
+
+padding:16px 28px;
+
+border:none;
+border-radius:16px;
+
+font-size:16px;
+font-weight:600;
+
+cursor:pointer;
+transition:.3s;
+}
+
+.banner-add-btn:hover{
+transform:translateY(-4px) scale(1.03);
+box-shadow:0 12px 24px rgba(0,0,0,.12);
+}
+/*stats cards*/
+.application-stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:22px;
+margin-bottom:35px;
+}
+/*search section*/
+.application-controls{
+display:flex;
+gap:18px;
+margin-bottom:30px;
+}
+
+.application-controls input{
+flex:1;
+padding:16px 18px;
+
+border:none;
+border-radius:15px;
+
+background:white;
+
+font-size:15px;
+
+box-shadow:0 8px 25px rgba(0,0,0,.05);
+}
+
+.application-controls select{
+width:220px;
+
+border:none;
+
+border-radius:15px;
+
+padding:16px;
+
+background:white;
+
+box-shadow:0 8px 25px rgba(0,0,0,.05);
+}
+/*table section*/
+.application-table-wrapper{
+
+background:white;
+
+border-radius:22px;
+
+overflow:hidden;
+
+box-shadow:0 18px 40px rgba(0,0,0,.06);
+
+margin-top:25px;
+
+}
+/*header section*/
+.application-table thead{
+
+background:#FFF4EF;
+
+}
+
+.application-table th{
+
+padding:20px;
+
+font-size:15px;
+
+font-weight:700;
+
+color:#444;
+
+}
+/*row section*/
+.application-table td{
+
+padding:22px 20px;
+
+font-size:15px;
+
+border-top:1px solid #F2F2F2;
+
+}
+
+.application-table tbody tr{
+
+transition:.3s;
+
+}
+
+.application-table tbody tr:hover{
+
+background:#FFF9F7;
+
+}
+/*status pills*/
+.status{
+
+padding:8px 18px;
+
+border-radius:50px;
+
+font-size:13px;
+
+font-weight:700;
+
+display:inline-block;
+
+}
+.status.applied{
+background:#E9F2FF;
+color:#3478F6;
+}
+
+.status.interview{
+background:#EAFBF1;
+color:#15A05A;
+}
+
+.status.selected{
+background:#FFF4D7;
+color:#F0A300;
+}
+
+.status.rejected{
+background:#FFEAEA;
+color:#E53935;
+}
+/*edit and delete buttons*/
+.action-buttons{
+display:flex;
+gap:10px;
+}
+
+.edit-btn,
+.delete-btn{
+
+border:none;
+
+padding:10px 18px;
+
+border-radius:10px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.edit-btn{
+
+background:#EEF4FF;
+color:#3478F6;
+
+}
+
+.edit-btn:hover{
+
+background:#3478F6;
+color:white;
+
+}
+
+.delete-btn{
+
+background:#FFEAEA;
+color:#E53935;
+
+}
+
+.delete-btn:hover{
+
+background:#E53935;
+color:white;
+
+}
+/*empty stage*/
+.empty-state{
+
+padding:60px;
+
+font-size:17px;
+
+color:#888;
+
+text-align:center;
+
+}
+

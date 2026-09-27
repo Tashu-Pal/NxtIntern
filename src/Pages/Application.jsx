@@ -1,6 +1,16 @@
 import "./Application.css";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import StatCard from  "../Components/Cards/StatCard";
+import {
+  FaBriefcase,
+  FaPaperPlane,
+  FaUserCheck,
+  FaCheckCircle,
+  FaTimesCircle,
+} from "react-icons/fa";
+import { FaEdit, FaTrash } from "react-icons/fa";
+
 const initialApplications = [
   {
     id: 1,
@@ -148,17 +158,64 @@ function Application() {
 
   return (
     <div className="application-page">
-      <div className="page-header">
-        <div>
-          <h1>Applications</h1>
-          <p>Track your internship and job applications.</p>
-        </div>
+     <div className="applications-banner">
 
-        <button className="add-btn" onClick={openAddModal}>
-          + Add Application
-        </button>
-      </div>
+  <div>
+    <h1>Application Tracker 💼</h1>
 
+    <p>
+      Organize every internship application from Applied to Offer.
+    </p>
+  </div>
+
+  <button
+    className="banner-add-btn"
+    onClick={openAddModal}
+  >
+    + Add Application
+  </button>
+
+</div> 
+      
+      <div className="application-stats">
+
+ 
+  <StatCard
+    icon={<FaBriefcase />}
+    title="Total Applications"
+    value={applications.length}
+    subtitle="Applications tracked"
+  />
+
+  <StatCard
+    icon={<FaPaperPlane />}
+    title="Applied"
+    value={applications.filter(app => app.status==="Applied").length}
+    subtitle="Waiting for response"
+  />
+
+  <StatCard
+    icon={<FaUserCheck />}
+    title="Interviews"
+    value={applications.filter(app => app.status==="Interview").length}
+    subtitle="Interview rounds"
+  />
+
+  <StatCard
+    icon={<FaCheckCircle />}
+    title="Selected"
+    value={applications.filter(app => app.status==="Selected").length}
+    subtitle="Offers received"
+  />
+
+  <StatCard
+    icon={<FaTimesCircle />}
+    title="Rejected"
+    value={applications.filter(app => app.status==="Rejected").length}
+    subtitle="Keep applying 💪"
+  />  
+
+</div>
       <div className="application-controls">
         <input
           type="text"
@@ -209,19 +266,27 @@ function Application() {
 
                   <td>{application.date || "—"}</td>
 
-                  <td className="action-buttons">
-                    <button
-                      className="edit-btn"
-                      onClick={() => openEditModal(application)}
-                    >
-                      Edit
-                    </button>
+                 <td className="action-buttons">
+  <button
+    className="edit-btn"
+    onClick={() => openEditModal(application)}
+  >
+    <FaEdit />
+  </button>
+
+  <button
+    className="delete-btn"
+    onClick={() => handleDelete(application.id)}
+  >
+    <FaTrash />
+  </button>
+
 
                     <button
                       className="delete-btn"
                       onClick={() => handleDelete(application.id)}
                     >
-                      Delete
+                      <FaTrash />
                     </button>
                   </td>
                 </tr>

@@ -115,13 +115,13 @@ function Settings() {
     <div className="settings-page">
       <div className="settings-header">
         <div>
-          <h1>Settings</h1>
-          <p>
-            Manage your profile and application
-            preferences.
-          </p>
-        </div>
-      </div>
+    <h1>⚙️ Settings</h1>
+    <p>
+      Manage your profile, theme and application preferences.
+    </p>
+  </div>
+</div>
+      
 
       <div className="settings-card">
         <h2>Profile</h2>
@@ -167,15 +167,21 @@ function Settings() {
             />
           </div>
         </div>
-      </div>
+         <button
+    className="save-profile-btn"
+    onClick={() => toast.success("Profile saved successfully!")}
+  >
+    Save Profile
+  </button>
+
+
+    
      
-      <button
-  className="save-profile-btn"
-  onClick={() => toast.success("Profile saved successfully!")}
-  
->
-  Save Profile
-</button>
+     
+
+
+</div>
+
 
       <div className="settings-card">
         <h2>Appearance</h2>

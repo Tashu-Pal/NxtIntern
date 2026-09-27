@@ -1,6 +1,13 @@
 import "./Resume.css";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import {
+  FaEye,
+  FaTrash,
+  FaSyncAlt,
+  FaStar,
+} from "react-icons/fa";
+import { useRef } from "react";
 
 const defaultResume = {
   name: "Your Name",
@@ -39,20 +46,23 @@ const defaultResume = {
 function Resume() {
   const [resume, setResume] = useState(() => {
     const saved = localStorage.getItem("nxtintern-resume");
-
     return saved ? JSON.parse(saved) : defaultResume;
   });
 
+  const fileInputRef = useRef(null);
+  const [uploadedResume, setUploadedResume] = useState(() => {
+  return localStorage.getItem("nxtintern-uploaded-resume") || "";
+});
+
   const [showEditor, setShowEditor] = useState(false);
+
+  const [activeTab, setActiveTab] = useState("builder");
 
   const [formData, setFormData] = useState(resume);
 
   useEffect(() => {
-  localStorage.setItem(
-    "nxtintern-resume",
-    JSON.stringify(resume)
-  );
-}, [resume]);
+    localStorage.setItem("nxtintern-resume", JSON.stringify(resume));
+  }, [resume]);
 
   const openEditor = () => {
     setFormData(resume);
@@ -74,6 +84,25 @@ function Resume() {
     toast.success("Resume saved successfully!");
   };
 
+  const handleResumeUpload = (e) => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    setUploadedResume(file.name);
+
+    localStorage.setItem("nxtintern-uploaded-resume", file.name);
+
+    toast.success("Resume uploaded successfully!");
+  };
+
+  const handleDeleteResume = () => {
+    localStorage.removeItem("nxtintern-uploaded-resume");
+    setUploadedResume("");
+
+    toast.success("Resume deleted successfully!");
+  };
+
   return (
     <div className="resume-page">
       <div className="resume-header">
@@ -86,6 +115,157 @@ function Resume() {
           ✏️ Edit Resume
         </button>
       </div>
+      <div className="resume-tabs">
+
+  <button
+    className={`resume-tab ${
+      activeTab === "builder" ? "active" : ""
+    }`}
+    onClick={() => setActiveTab("builder")}
+  >
+    Resume Builder
+  </button>
+
+  <button
+    className={`resume-tab ${
+      activeTab === "upload" ? "active" : ""
+    }`}
+    onClick={() => setActiveTab("upload")}
+  >
+    Resume Upload
+  </button>
+
+</div>
+{activeTab === "builder" && (
+  <div className="resume-layout">
+      </div>
+)}
+{activeTab === "upload" && (
+  <div className="resume-upload-page">
+
+    <div className="upload-card">
+      <div className="resume-banner">
+
+  <h1>Resume Manager 📄</h1>
+
+  <p>
+    Upload, organize and manage all your resumes from one place.
+  </p>
+
+</div>
+      <div className="resume-stats">
+
+  <div className="resume-stat-card">
+    <h4>Total Resumes</h4>
+    <h2>{uploadedResume ? "1" : "0"}</h2>
+  </div>
+
+  <div className="resume-stat-card">
+    <h4>Default Resume</h4>
+    <h2>{uploadedResume ? "1" : "0"}</h2>
+  </div>
+
+  <div className="resume-stat-card">
+    <h4>Status</h4>
+    <h2>
+      {uploadedResume ? "Ready ✅" : "Empty"}
+    </h2>
+  </div>
+
+</div>
+
+      <div className="upload-icon">📄</div>
+
+      <h2>Resume Manager</h2>
+
+<p className="upload-subtitle">
+Store, manage and organize your resumes in one place.
+</p>
+
+      <p>
+        Upload your resume in PDF or DOCX format.
+      </p>
+
+      <label className="upload-area">
+
+<div className="upload-cloud">
+☁️
+</div>
+
+<h3>Drag & Drop Resume</h3>
+
+<p>
+PDF, DOC or DOCX
+</p>
+
+<span className="browse-btn">
+Browse Files
+</span>
+
+<input
+  ref={fileInputRef}
+  type="file"
+  accept=".pdf,.doc,.docx"
+  onChange={handleResumeUpload}
+  hidden
+/>
+
+</label>
+<div className="resume-file-card">
+
+<div className="file-info">
+
+<div className="file-icon">
+📄
+</div>
+
+<div>
+
+<h3>{uploadedResume}</h3>
+
+<p>
+Uploaded Today
+</p>
+
+<span className="default-tag">
+  <FaStar />
+ Default Resume
+</span>
+
+</div>
+
+</div>
+
+<div className="file-actions">
+
+  <button title="Preview">
+    <FaEye />
+  </button>
+
+  <button
+    title="Replace"
+    onClick={() => fileInputRef.current.click()}
+  >
+    <FaSyncAlt />
+  </button>
+
+  <button
+    className="delete-btn"
+    title="Delete"
+    onClick={handleDeleteResume}
+  >
+    <FaTrash />
+  </button>
+
+</div>
+</div>
+
+
+
+    </div>
+
+  </div>
+)}
 
       <div className="resume-layout">
         {/* PREVIEW */}
@@ -284,5 +464,6 @@ function Resume() {
     </div>
   );
 }
+
 
 export default Resume;
