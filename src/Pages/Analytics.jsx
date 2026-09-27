@@ -1,25 +1,16 @@
 import "./Analytics.css";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 function Analytics() {
-  const [applications, setApplications] = useState([]);
-  const [problems, setProblems] = useState([]);
-  const [goals, setGoals] = useState([]);
-
-  useEffect(() => {
-    const apps =
-      JSON.parse(localStorage.getItem("nxtintern-applications")) || [];
-
-    const dsa =
-      JSON.parse(localStorage.getItem("nxtintern-dsa")) || [];
-
-    const goalData =
-      JSON.parse(localStorage.getItem("nxtintern-goals")) || [];
-
-    setApplications(apps);
-    setProblems(dsa);
-    setGoals(goalData);
-  }, []);
+  const [applications] = useState(
+    () => JSON.parse(localStorage.getItem("nxtintern-applications")) || []
+  );
+  const [problems] = useState(
+    () => JSON.parse(localStorage.getItem("nxtintern-dsa")) || []
+  );
+  const [goals] = useState(
+    () => JSON.parse(localStorage.getItem("nxtintern-goals")) || []
+  );
 
 
   const totalApplications = applications.length;
